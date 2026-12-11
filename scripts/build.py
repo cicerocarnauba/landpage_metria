@@ -1,4 +1,5 @@
 """Monta a página estática a partir das seções e componentes HTML."""
+from hashlib import sha256
 from pathlib import Path
 from shutil import copytree
 from string import Template
@@ -14,6 +15,15 @@ def build():
         for folder in ("components", "sections")
         for path in (SOURCE / folder).glob("*.html")
     }
+    assets = {
+        "base_css": "assets/css/base.css",
+        "sections_css": "assets/css/sections.css",
+        "navigation_js": "assets/js/navigation.js",
+        "demo_js": "assets/js/demo.js",
+    }
+    for name, path in assets.items():
+        version = sha256((SOURCE / path).read_bytes()).hexdigest()[:12]
+        fragments[name] = f"{path}?v={version}"
     template = Template((SOURCE / "index.html").read_text(encoding="utf-8"))
     page = template.substitute(fragments)
     OUTPUT.mkdir(exist_ok=True)
