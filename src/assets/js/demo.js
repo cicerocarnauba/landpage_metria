@@ -1,12 +1,12 @@
 (function () {
   const quantity = document.getElementById('q');
-  const slider = document.getElementById('qr');
+  const decrement = document.getElementById('decrement');
+  const increment = document.getElementById('increment');
   const register = document.getElementById('reg');
   const connection = document.getElementById('net');
   const session = document.getElementById('demo-session');
   const start = document.getElementById('start-demo');
   const phone = document.getElementById('demo-phone');
-  const viewRecord = document.querySelector('.view-record');
   const heroStart = document.querySelector('[data-start-demo]');
   const heroStartLabel = heroStart.textContent;
   start.hidden = false;
@@ -32,15 +32,9 @@
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   function recordMeasurement(value) {
     const total = previous + value;
-    const fraction = total / budget;
-    const percent = Math.round(fraction * 100) + '%';
-    document.getElementById('recorded').textContent = value + ' m²';
     document.getElementById('recorded-total').textContent = total + ' m²';
     document.getElementById('recorded-balance').textContent = (budget - total) + ' m²';
-    document.getElementById('vacc').textContent = money.format(total * unitPrice);
-    document.getElementById('pct').textContent = percent;
-    document.getElementById('pct2').textContent = percent;
-    document.getElementById('arc').style.strokeDashoffset = 301.59 * (1 - fraction);
+    document.getElementById('vacc').textContent = money.format(value * unitPrice);
   }
   function updateQuantity() {
     const valid = quantity.validity.valid;
@@ -51,7 +45,8 @@
     hint.textContent = quantity.validity.rangeUnderflow && Number(quantity.min) > 0
       ? `Já foram registrados ${quantity.min} m² neste ciclo. Informe esse valor ou um maior.`
       : rangeHint;
-    if (valid) slider.value = quantity.value;
+    decrement.disabled = !valid || quantity.valueAsNumber <= Number(quantity.min);
+    increment.disabled = !valid || quantity.valueAsNumber >= Number(quantity.max);
     const value = quantity.valueAsNumber;
     const total = previous + value;
     document.getElementById('acc').textContent = valid ? total + ' m²' : '—';
@@ -59,8 +54,12 @@
     document.getElementById('val').textContent = valid ? money.format(value * unitPrice) : '—';
   }
   quantity.addEventListener('input', updateQuantity);
-  slider.addEventListener('input', () => {
-    quantity.value = slider.value;
+  decrement.addEventListener('click', () => {
+    quantity.stepDown();
+    updateQuantity();
+  });
+  increment.addEventListener('click', () => {
+    quantity.stepUp();
     updateQuantity();
   });
   updateQuantity();
@@ -94,9 +93,7 @@
     const value = quantity.valueAsNumber;
     recordMeasurement(value);
     quantity.min = String(value);
-    slider.min = quantity.min;
     updateQuantity();
-    viewRecord.hidden = false;
     pending += 1;
     updateSync();
   });
@@ -115,11 +112,9 @@
     pending = 0;
     setConnection(true);
     quantity.min = initialMinimum;
-    slider.min = initialMinimum;
     quantity.value = quantity.defaultValue;
     recordMeasurement(Number(initialMinimum));
     updateQuantity();
-    viewRecord.hidden = true;
     updateSync();
     start.hidden = false;
     heroStart.textContent = heroStartLabel;

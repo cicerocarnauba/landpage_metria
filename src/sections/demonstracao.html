@@ -10,47 +10,39 @@
       <div class="demo-out">
         <div class="phone" id="demo-phone" role="region" aria-label="Celular da obra, medições registradas" tabindex="-1">
           <div class="screen">
-            <div class="hh">
-              <span class="hh-brand"><img class="logo" src="assets/img/metria.webp" width="26" height="26" alt="">Metria</span>
-              <p class="work-title">Reforma da Escola Municipal São José</p>
-              <p class="work-location">Quixadá/CE · Ciclo 2 aberto</p>
-            </div>
             <div class="scr-body">
-              <div class="ring" aria-hidden="true">
-                <svg viewBox="0 0 120 120">
-                  <circle class="track" cx="60" cy="60" r="48"/>
-                  <circle class="arc" id="arc" cx="60" cy="60" r="48" stroke="url(#spec)" style="stroke-dashoffset:180.95"/>
-                </svg>
-                <span class="pct" id="pct">40%</span>
+              <h3 class="measurement-title">Medição</h3>
+              <div class="banner" id="bn" role="status"><span class="dot" aria-hidden="true"></span><span id="sync-text">Com sinal. Pronto para registrar.</span></div>
+              <p class="measurement-instruction">Registre a medida executada do serviço no ciclo atual.</p>
+              <div class="measurement-service">
+                <p>Cód. ALV-01 · Ciclo 2</p>
+                <h4>Alvenaria de vedação em blocos cerâmicos</h4>
+                <p>Unidade de medida: m² · Valor unitário: R$ 68,50 · Total: R$ 13.700,00</p>
               </div>
-              <h3>Alvenaria de vedação</h3>
-              <div class="finance">
-                <div><span>Serviço executado</span><strong id="pct2">40%</strong></div>
-                <div><span>Medido no ciclo 2</span><strong id="recorded">0 m²</strong></div>
-                <div><span>Acumulado</span><strong id="recorded-total">80 m²</strong></div>
-                <div><span>Saldo</span><strong id="recorded-balance">120 m²</strong></div>
-                <div><span>Valor acumulado</span><strong id="vacc">R$ 5.480,00</strong></div>
-                <div><span>Valor orçado</span><strong>R$ 13.700,00</strong></div>
+              <dl class="measurement-metrics" aria-label="Valores registrados">
+                <div><dt>Previsto</dt><dd>200 m²</dd></div>
+                <div><dt>Acumulado</dt><dd id="recorded-total">80 m²</dd></div>
+                <div><dt>Saldo</dt><dd id="recorded-balance">120 m²</dd></div>
+                <div><dt>Executado no ciclo</dt><dd id="vacc">R$ 0,00</dd></div>
+              </dl>
+              <div class="field">
+                <label for="q">Quantidade executada neste ciclo</label>
+                <div class="measurement-stepper">
+                  <button class="measurement-step" id="decrement" type="button" aria-label="Diminuir quantidade">−</button>
+                  <input type="number" id="q" min="0" max="120" step="1" value="60" inputmode="numeric" aria-describedby="hint" required>
+                  <button class="measurement-step" id="increment" type="button" aria-label="Aumentar quantidade">+</button>
+                </div>
+                <p class="hint" id="hint">Informe de 0 a 120 m², em metros quadrados inteiros.</p>
               </div>
+              <button class="btn" id="reg" type="button">Registrar</button>
             </div>
           </div>
         </div>
       </div>
       <div class="demo-in">
         <div>
-          <div class="svc-id"><span class="badge">Ciclo 2</span><h3>ALV-01 · Alvenaria de vedação em blocos cerâmicos</h3></div>
-          <p class="svc-meta" style="margin-top:8px">Orçado: 200 m² · medido no ciclo 1: 80 m² · preço unitário de exemplo: R$ 68,50</p>
-        </div>
-        <div class="field">
-          <div class="qrow">
-            <label for="q">Executado neste ciclo</label>
-            <div class="quantity">
-              <input type="number" id="q" min="0" max="120" step="1" value="60" inputmode="numeric" aria-describedby="unit hint" required>
-              <span class="unit" id="unit">m²</span>
-            </div>
-          </div>
-          <input type="range" id="qr" min="0" max="120" step="1" value="60" aria-label="Quantidade executada em metros quadrados">
-          <p class="hint" id="hint">Informe de 0 a 120 m², em metros quadrados inteiros.</p>
+          <h3>Prévia da medição</h3>
+          <p class="svc-meta">Já medido no ciclo anterior: 80 m². Os valores na tela do celular são atualizados ao registrar.</p>
         </div>
         <div class="mini" aria-live="polite" aria-atomic="true">
           <div><small>Acumulado previsto</small><strong id="acc">140 m²</strong></div>
@@ -58,13 +50,11 @@
           <div><small>Valor previsto</small><strong id="val">R$ 4.110,00</strong></div>
         </div>
         <div class="demo-actions">
-          <button class="btn btn-primary" id="reg" type="button">Registrar medição</button>
           <button class="btn btn-ghost" id="net" type="button" aria-pressed="false">Simular sem sinal</button>
         </div>
-        <div class="banner" id="bn" role="status"><span class="dot" aria-hidden="true"></span><span id="sync-text">Com sinal. Pronto para registrar.</span></div>
-        <a class="btn view-record" href="#demo-phone" hidden>
+        <a class="btn view-record" href="#demo-phone">
           <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-          <span>Ver registro no celular</span>
+          <span>Voltar à tela de medição</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5"/></svg>
         </a>
         <button class="btn btn-ghost" id="reset-demo" type="button">
