@@ -1,0 +1,69 @@
+<section id="demo" class="demo" aria-labelledby="t-demo">
+  <div class="wrap">
+    <div class="demo-head">
+      <h2 class="h2" id="t-demo">Faça uma medição no canteiro.</h2>
+      <p class="sub">Ajuste a quantidade para ver a prévia. Ao registrar, a medição aparece no celular da obra. Você também pode simular uma queda de sinal.</p>
+      <button type="button" class="btn btn-primary" id="start-demo" aria-controls="demo-session" hidden>Começar demonstração</button>
+      <noscript>Ative o JavaScript para iniciar a demonstração interativa.</noscript>
+    </div>
+    <div class="demo-card" id="demo-session" hidden>
+      <div class="demo-out">
+        <div class="phone" id="demo-phone" role="region" aria-label="Celular da obra, medições registradas" tabindex="-1">
+          <div class="screen">
+            <div class="hh">
+              <span class="hh-brand"><img class="logo" src="assets/img/metria.webp" width="26" height="26" alt="">Metria</span>
+              <p class="work-title">Reforma da Escola Municipal São José</p>
+              <p class="work-location">Quixadá/CE · Ciclo 2 aberto</p>
+            </div>
+            <div class="scr-body">
+              <div class="ring" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <circle class="track" cx="60" cy="60" r="48"/>
+                  <circle class="arc" id="arc" cx="60" cy="60" r="48" stroke="url(#spec)" style="stroke-dashoffset:180.95"/>
+                </svg>
+                <span class="pct" id="pct">40%</span>
+              </div>
+              <h3>Alvenaria de vedação</h3>
+              <div class="finance">
+                <div><span>Serviço executado</span><strong id="pct2">40%</strong></div>
+                <div><span>Medido no ciclo 2</span><strong id="recorded">0 m²</strong></div>
+                <div><span>Acumulado</span><strong id="recorded-total">80 m²</strong></div>
+                <div><span>Saldo</span><strong id="recorded-balance">120 m²</strong></div>
+                <div><span>Valor acumulado</span><strong id="vacc">R$ 5.480,00</strong></div>
+                <div><span>Valor orçado</span><strong>R$ 13.700,00</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-in">
+        <div>
+          <div class="svc-id"><span class="badge">Ciclo 2</span><h3>ALV-01 · Alvenaria de vedação em blocos cerâmicos</h3></div>
+          <p class="svc-meta" style="margin-top:8px">Orçado: 200 m² · medido no ciclo 1: 80 m² · preço unitário de exemplo: R$ 68,50</p>
+        </div>
+        <div class="field">
+          <div class="qrow">
+            <label for="q">Executado neste ciclo</label>
+            <div class="quantity">
+              <input type="number" id="q" min="0" max="120" step="1" value="60" inputmode="numeric" aria-describedby="unit hint" required>
+              <span class="unit" id="unit">m²</span>
+            </div>
+          </div>
+          <input type="range" id="qr" min="0" max="120" step="1" value="60" aria-label="Quantidade executada em metros quadrados">
+          <p class="hint" id="hint">Informe de 0 a 120 m², em metros quadrados inteiros.</p>
+        </div>
+        <div class="mini" aria-live="polite" aria-atomic="true">
+          <div><small>Acumulado previsto</small><strong id="acc">140 m²</strong></div>
+          <div><small>Saldo previsto</small><strong id="bal">60 m²</strong></div>
+          <div><small>Valor previsto</small><strong id="val">R$ 4.110,00</strong></div>
+        </div>
+        <div class="demo-actions">
+          <button class="btn btn-primary" id="reg" type="button">Registrar medição</button>
+          <button class="btn btn-ghost" id="net" type="button" aria-pressed="false">Simular sem sinal</button>
+        </div>
+        <a class="view-record" href="#demo-phone" hidden>Ver registro no celular</a>
+        <div class="banner" id="bn" role="status"><span class="dot" aria-hidden="true"></span><span id="sync-text">Com sinal. Pronto para registrar.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
