@@ -24,7 +24,6 @@
     beginDemo();
   });
   const hint = document.getElementById('hint');
-  const rangeHint = hint.textContent;
   const previous = 80;
   const budget = 200;
   const unitPrice = 68.5;
@@ -46,7 +45,10 @@
     register.disabled = !valid;
     quantity.setAttribute('aria-invalid', String(!valid));
     hint.classList.toggle('error', !valid);
-    hint.textContent = valid ? rangeHint : 'Use um número inteiro entre 0 e 120 para registrar.';
+    const rangeHint = `Informe um número inteiro de ${quantity.min} a ${quantity.max} m².`;
+    hint.textContent = quantity.validity.rangeUnderflow && Number(quantity.min) > 0
+      ? `Já foram registrados ${quantity.min} m² neste ciclo. Informe esse valor ou um maior.`
+      : rangeHint;
     if (valid) slider.value = quantity.value;
     const value = quantity.valueAsNumber;
     const total = previous + value;
@@ -87,7 +89,11 @@
   }
   register.addEventListener('click', () => {
     if (!quantity.validity.valid) return;
-    recordMeasurement(quantity.valueAsNumber);
+    const value = quantity.valueAsNumber;
+    recordMeasurement(value);
+    quantity.min = String(value);
+    slider.min = quantity.min;
+    updateQuantity();
     viewRecord.hidden = false;
     pending += 1;
     updateSync();
