@@ -9,7 +9,7 @@
   const phone = document.getElementById('demo-phone');
   const heroStart = document.querySelector('[data-start-demo]');
   const heroStartLabel = heroStart.textContent;
-  const tabs = [...phone.querySelectorAll('[role="tab"]')];
+  const tabs = [...session.querySelectorAll('.demo-tabs [role="tab"]')];
   const history = document.getElementById('registro-historico');
   const emptyHistory = document.getElementById('registro-vazio');
   function selectTab(selected) {
@@ -17,10 +17,7 @@
       const active = tab === selected;
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
-      const panel = document.getElementById(tab.getAttribute('aria-controls'));
-      const wasHidden = panel.hidden;
-      panel.hidden = !active;
-      if (active && wasHidden) panel.scrollTop = 0;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
     });
   }
   tabs.forEach((tab, index) => {

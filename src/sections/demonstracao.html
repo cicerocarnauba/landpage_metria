@@ -8,12 +8,12 @@
     </div>
     <div class="demo-card" id="demo-session" hidden>
       <div class="demo-out">
+        <div class="demo-tabs" role="tablist" aria-label="Telas da demonstração">
+          <button type="button" role="tab" id="tab-medicao" aria-controls="painel-medicao" aria-selected="true">Medição</button>
+          <button type="button" role="tab" id="tab-registro" aria-controls="painel-registro" aria-selected="false" tabindex="-1">Registro geral</button>
+        </div>
         <div class="phone" id="demo-phone" role="region" aria-label="Celular da obra, medições registradas" tabindex="-1">
           <div class="screen">
-            <div class="demo-tabs" role="tablist" aria-label="Telas da demonstração">
-              <button type="button" role="tab" id="tab-medicao" aria-controls="painel-medicao" aria-selected="true">Medição</button>
-              <button type="button" role="tab" id="tab-registro" aria-controls="painel-registro" aria-selected="false" tabindex="-1">Registro geral</button>
-            </div>
             <div class="scr-body" id="painel-medicao" role="tabpanel" aria-labelledby="tab-medicao">
               <div class="banner" id="bn" role="status"><span class="dot" aria-hidden="true"></span><span id="sync-text">Com sinal. Pronto para registrar.</span></div>
               <p class="measurement-instruction">Registre a medida executada do serviço no ciclo atual.</p>
