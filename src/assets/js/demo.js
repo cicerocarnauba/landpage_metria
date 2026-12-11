@@ -64,8 +64,12 @@
     document.getElementById('vacc').textContent = money.format(value * unitPrice);
     document.getElementById('registro-acumulado').textContent = total + ' m²';
     document.getElementById('registro-saldo').textContent = (budget - total) + ' m²';
-    document.getElementById('registro-progresso').value = total;
-    const percent = Math.round(total / budget * 100) + '%';
+    const fraction = total / budget;
+    const percentage = Math.round(fraction * 100);
+    const progress = document.getElementById('registro-progresso');
+    progress.setAttribute('aria-valuenow', percentage);
+    progress.style.setProperty('--progress', fraction);
+    const percent = percentage + '%';
     document.getElementById('registro-percentual').textContent = percent;
     const stage = document.getElementById('registro-etapa-percentual');
     stage.textContent = percent;
