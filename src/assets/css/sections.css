@@ -231,29 +231,15 @@ section { padding-block: 88px; }
 .site-footer {
   background: var(--concrete);
   border-top: 1px solid var(--line);
-  padding-block: clamp(32px, 5vw, 56px) calc(clamp(32px, 5vw, 56px) + env(safe-area-inset-bottom, 0px));
+  padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px));
 }
-.foot { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 72px); align-items: start; }
-.foot .brand { min-height: 48px; font-size: 1.35rem; }
-.foot .brand .logo { width: 40px; height: 40px; }
-.foot-brand p { max-width: 33ch; margin-top: 8px; color: var(--muted); line-height: 1.65; }
-.foot-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
-.foot-nav a, .foot-top { display: flex; align-items: center; gap: 8px; min-height: 48px; text-decoration: none; font-weight: 500; }
-.foot-nav a:hover, .foot-top:hover { color: var(--petrol); text-decoration: underline; text-underline-offset: 4px; }
-.foot-actions { display: grid; justify-items: start; gap: 4px; }
-.foot-actions .btn-ghost:hover { background: var(--paper); }
-.foot-actions .icon { width: 18px; height: 18px; }
-.foot-top { color: var(--muted); font-size: 0.875rem; }
-
-@media (max-width: 860px) {
-  .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; }
-  .foot-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.foot p { color: var(--muted); font-size: 0.875rem; }
+.foot-github {
+  display: grid; place-items: center; flex: none; width: 48px; height: 48px;
+  border-radius: 12px; color: var(--navy); transition: color 180ms ease-out, background-color 180ms ease-out;
 }
-@media (max-width: 560px) {
-  .foot { grid-template-columns: minmax(0, 1fr); }
-  .foot-nav { padding-block: 8px; border-block: 1px solid var(--line); }
-  .foot-actions .btn { width: 100%; }
-}
+.foot-github:hover { background: var(--paper); color: var(--petrol); }
 
 @media (any-pointer: coarse) {
   .member a {
