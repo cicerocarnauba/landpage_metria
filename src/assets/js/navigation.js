@@ -7,9 +7,10 @@
 
   function updateCurrentSection() {
     const readingPosition = window.innerHeight * 0.25;
-    for (const { link, section } of items) {
-      const { top, bottom } = section.getBoundingClientRect();
-      if (top <= readingPosition && bottom > readingPosition) {
+    const current = items.reduce((latest, item) =>
+      item.section.getBoundingClientRect().top <= readingPosition ? item.link : latest, null);
+    for (const { link } of items) {
+      if (link === current) {
         link.setAttribute('aria-current', 'location');
       } else {
         link.removeAttribute('aria-current');
