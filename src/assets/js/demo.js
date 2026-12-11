@@ -8,6 +8,7 @@
   const phone = document.getElementById('demo-phone');
   const viewRecord = document.querySelector('.view-record');
   const heroStart = document.querySelector('[data-start-demo]');
+  const heroStartLabel = heroStart.textContent;
   start.hidden = false;
   function beginDemo() {
     session.hidden = false;
@@ -119,7 +120,11 @@
     recordMeasurement(Number(initialMinimum));
     updateQuantity();
     viewRecord.hidden = true;
-    status('Demonstração reiniciada. Pronto para registrar.');
-    beginDemo();
+    updateSync();
+    start.hidden = false;
+    heroStart.textContent = heroStartLabel;
+    start.focus({ preventScroll: true });
+    session.hidden = true;
+    start.scrollIntoView({ block: 'center' });
   });
 })();
