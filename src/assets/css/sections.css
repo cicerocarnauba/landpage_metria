@@ -233,13 +233,20 @@ section { padding-block: 88px; }
   border-top: 1px solid var(--line);
   padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px));
 }
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.foot p { color: var(--muted); font-size: 0.875rem; }
+.foot { display: grid; grid-template-columns: minmax(80px, 1fr) auto minmax(80px, 1fr); align-items: center; gap: 12px; }
+.foot .brand { justify-self: start; min-height: 48px; gap: 6px; font-size: 1rem; }
+.foot .brand .logo { width: 32px; height: 32px; }
+.foot p { color: var(--muted); font-size: 0.875rem; text-align: center; }
 .foot-github {
-  display: grid; place-items: center; flex: none; width: 48px; height: 48px;
+  display: grid; place-items: center; justify-self: end; width: 48px; height: 48px;
   border-radius: 12px; color: var(--navy); transition: color 180ms ease-out, background-color 180ms ease-out;
 }
 .foot-github:hover { background: var(--paper); color: var(--petrol); }
+@media (max-width: 560px) {
+  .foot { grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(80px, 1fr); gap: 8px; }
+  .foot .brand .logo { width: 28px; height: 28px; }
+  .foot p { font-size: 0.75rem; }
+}
 
 @media (any-pointer: coarse) {
   .member a {
