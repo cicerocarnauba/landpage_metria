@@ -115,9 +115,14 @@ input[type="range"] { display: block; width: 100%; margin: 4px 0 0; accent-color
 .demo-out .ring .track, .demo-out .ring .arc { stroke-width: 9; }
 .demo-out .ring .arc { transition: stroke-dashoffset 500ms var(--ease); }
 .view-record { display: none; }
+.demo-reset { justify-self: start; background: transparent; border-color: transparent; padding-inline: 8px; color: var(--petrol); }
+.demo-reset:hover { background: var(--concrete); }
+.demo-reset .icon, .view-record .icon { width: 18px; height: 18px; }
 #demo-phone { scroll-margin-block: 16px; }
 @media (max-width: 860px) {
-  .view-record:not([hidden]) { display: inline-flex; align-items: center; min-height: 48px; justify-self: start; color: var(--petrol); }
+  .view-record:not([hidden]) { display: flex; gap: 10px; padding-inline: 14px; background: var(--mist); color: var(--petrol); text-align: start; }
+  .view-record:hover { background: var(--paper); }
+  .view-record span { flex: 1; }
 }
 .demo-in .banner { min-height: 44px; }
 .finance { width: 100%; display: grid; gap: 6px; font-size: 0.875rem; }

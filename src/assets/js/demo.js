@@ -27,6 +27,7 @@
   const previous = 80;
   const budget = 200;
   const unitPrice = 68.5;
+  const initialMinimum = quantity.min;
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   function recordMeasurement(value) {
     const total = previous + value;
@@ -98,10 +99,27 @@
     pending += 1;
     updateSync();
   });
-  connection.addEventListener('click', () => {
-    online = !online;
+  function setConnection(connected) {
+    online = connected;
     connection.setAttribute('aria-pressed', String(!online));
     connection.textContent = online ? 'Simular sem sinal' : 'Restaurar sinal';
+  }
+  connection.addEventListener('click', () => {
+    setConnection(!online);
     updateSync();
+  });
+  document.getElementById('reset-demo').addEventListener('click', () => {
+    clearTimeout(sending);
+    sending = null;
+    pending = 0;
+    setConnection(true);
+    quantity.min = initialMinimum;
+    slider.min = initialMinimum;
+    quantity.value = quantity.defaultValue;
+    recordMeasurement(Number(initialMinimum));
+    updateQuantity();
+    viewRecord.hidden = true;
+    status('Demonstração reiniciada. Pronto para registrar.');
+    beginDemo();
   });
 })();

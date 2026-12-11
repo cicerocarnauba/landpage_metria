@@ -61,8 +61,16 @@
           <button class="btn btn-primary" id="reg" type="button">Registrar medição</button>
           <button class="btn btn-ghost" id="net" type="button" aria-pressed="false">Simular sem sinal</button>
         </div>
-        <a class="view-record" href="#demo-phone" hidden>Ver registro no celular</a>
         <div class="banner" id="bn" role="status"><span class="dot" aria-hidden="true"></span><span id="sync-text">Com sinal. Pronto para registrar.</span></div>
+        <a class="btn view-record" href="#demo-phone" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span>Ver registro no celular</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5"/></svg>
+        </a>
+        <button class="btn demo-reset" id="reset-demo" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg>
+          Reiniciar demonstração
+        </button>
       </div>
     </div>
   </div>
