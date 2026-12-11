@@ -208,14 +208,36 @@ section { padding-block: 88px; }
 .cta .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .cta .logo { width: 88px; height: 88px; display: block; margin-bottom: 20px; }
 @media (max-width: 860px) { .cta { grid-template-columns: minmax(0, 1fr); padding: 44px 24px; } }
-footer { border-top: 1.5px solid var(--line); padding-block: 28px calc(36px + env(safe-area-inset-bottom, 0px)); }
-.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 0.875rem; }
-.foot .brand { font-size: 1.1rem; }
-.foot .brand .logo { width: 32px; height: 32px; }
-.foot a { color: var(--petrol); font-weight: 500; }
+/* Rodapé */
+.site-footer {
+  background: var(--concrete);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(32px, 5vw, 56px) calc(clamp(32px, 5vw, 56px) + env(safe-area-inset-bottom, 0px));
+}
+.foot { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 72px); align-items: start; }
+.foot .brand { min-height: 48px; font-size: 1.35rem; }
+.foot .brand .logo { width: 40px; height: 40px; }
+.foot-brand p { max-width: 33ch; margin-top: 8px; color: var(--muted); line-height: 1.65; }
+.foot-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.foot-nav a, .foot-top { display: flex; align-items: center; gap: 8px; min-height: 48px; text-decoration: none; font-weight: 500; }
+.foot-nav a:hover, .foot-top:hover { color: var(--petrol); text-decoration: underline; text-underline-offset: 4px; }
+.foot-actions { display: grid; justify-items: start; gap: 4px; }
+.foot-actions .btn-ghost:hover { background: var(--paper); }
+.foot-actions .icon { width: 18px; height: 18px; }
+.foot-top { color: var(--muted); font-size: 0.875rem; }
+
+@media (max-width: 860px) {
+  .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; }
+  .foot-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+}
+@media (max-width: 560px) {
+  .foot { grid-template-columns: minmax(0, 1fr); }
+  .foot-nav { padding-block: 8px; border-block: 1px solid var(--line); }
+  .foot-actions .btn { width: 100%; }
+}
 
 @media (any-pointer: coarse) {
-  .member a, .foot a {
+  .member a {
     display: inline-flex;
     align-items: center;
     min-height: 48px;
