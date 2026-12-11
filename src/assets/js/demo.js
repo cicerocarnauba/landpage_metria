@@ -17,7 +17,10 @@
       const active = tab === selected;
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      const wasHidden = panel.hidden;
+      panel.hidden = !active;
+      if (active && wasHidden) panel.scrollTop = 0;
     });
   }
   tabs.forEach((tab, index) => {
