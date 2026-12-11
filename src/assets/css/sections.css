@@ -25,6 +25,16 @@
 }
 .screen { background: var(--paper); border-radius: 35px; overflow: hidden; }
 .scr-body { padding: 22px 16px; display: grid; gap: 14px; }
+.demo-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 12px 12px 0; }
+.demo-tabs button { min-height: 48px; padding: 6px; border: 0; border-bottom: 2px solid var(--line); background: transparent; color: var(--muted); font: 600 0.8125rem/1.3 var(--font); cursor: pointer; }
+.demo-tabs button[aria-selected="true"] { border-color: var(--petrol); color: var(--petrol); background: var(--mist); border-radius: 10px 10px 0 0; }
+.demo-tabs button:focus-visible { outline-offset: -3px; }
+.demo-progress { display: flex; align-items: center; gap: 10px; margin-top: 8px; color: var(--petrol); }
+.demo-progress progress { flex: 1; min-width: 0; height: 12px; accent-color: var(--petrol); }
+.registration-history h4 { margin: 0; font-size: 0.95rem; }
+.registration-history ol { margin: 8px 0 0; padding: 0; list-style: none; }
+.registration-history li { display: grid; gap: 3px; padding: 10px 0; border-block-start: 1px solid var(--line); font-size: 0.8125rem; }
+.registration-history li span { color: var(--muted); }
 .measurement-title { font-size: 1.5rem; line-height: 1.2; }
 .measurement-instruction, .measurement-service p { color: var(--petrol); font-size: 0.8125rem; }
 .measurement-instruction { background: var(--mist); border-radius: 16px; padding: 12px; }

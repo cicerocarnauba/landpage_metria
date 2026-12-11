@@ -9,6 +9,29 @@
   const phone = document.getElementById('demo-phone');
   const heroStart = document.querySelector('[data-start-demo]');
   const heroStartLabel = heroStart.textContent;
+  const tabs = [...phone.querySelectorAll('[role="tab"]')];
+  const history = document.getElementById('registro-historico');
+  const emptyHistory = document.getElementById('registro-vazio');
+  function selectTab(selected) {
+    tabs.forEach(tab => {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    });
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', event => {
+      const destinations = { ArrowLeft: tabs[1 - index], ArrowRight: tabs[1 - index], Home: tabs[0], End: tabs[1] };
+      const next = destinations[event.key];
+      if (!next) return;
+      event.preventDefault();
+      selectTab(next);
+      next.focus();
+    });
+  });
+  document.querySelector('.view-record').addEventListener('click', () => selectTab(tabs[0]));
   start.hidden = false;
   function beginDemo() {
     session.hidden = false;
@@ -35,6 +58,10 @@
     document.getElementById('recorded-total').textContent = total + ' m²';
     document.getElementById('recorded-balance').textContent = (budget - total) + ' m²';
     document.getElementById('vacc').textContent = money.format(value * unitPrice);
+    document.getElementById('registro-acumulado').textContent = total + ' m²';
+    document.getElementById('registro-saldo').textContent = (budget - total) + ' m²';
+    document.getElementById('registro-progresso').value = total;
+    document.getElementById('registro-percentual').textContent = Math.round(total / budget * 100) + '%';
   }
   function updateQuantity() {
     const valid = quantity.validity.valid;
@@ -65,7 +92,7 @@
   updateQuantity();
 
   let online = true;
-  let pending = 0;
+  const pending = [];
   let sending = null;
   function status(message, state = '') {
     document.getElementById('bn').className = 'banner ' + state;
@@ -75,17 +102,22 @@
     if (!online) {
       clearTimeout(sending);
       sending = null;
-      const queued = pending === 1 ? '1 medição na fila.' : pending + ' medições na fila.';
-      status(pending ? 'Sem sinal. ' + queued : 'Sem sinal. A próxima medição ficará na fila.');
-    } else if (!pending) {
+      pending.forEach(entry => { entry.textContent = 'Na fila'; });
+      const queued = pending.length === 1 ? '1 medição na fila.' : pending.length + ' medições na fila.';
+      status(pending.length ? 'Sem sinal. ' + queued : 'Sem sinal. A próxima medição ficará na fila.');
+    } else if (!pending.length) {
       status('Com sinal. Pronto para registrar.');
     } else if (sending === null) {
       status('Sincronizando medições…', 'syncing');
       sending = setTimeout(() => {
-        status(pending === 1 ? '1 medição enviada.' : pending + ' medições enviadas.', 'ok');
-        pending = 0;
+        status(pending.length === 1 ? '1 medição enviada.' : pending.length + ' medições enviadas.', 'ok');
+        pending.forEach(entry => { entry.textContent = 'Enviada'; });
+        pending.length = 0;
         sending = null;
       }, 900);
+    }
+    if (sending !== null) {
+      pending.forEach(entry => { entry.textContent = 'Sincronizando…'; });
     }
   }
   register.addEventListener('click', () => {
@@ -94,7 +126,14 @@
     recordMeasurement(value);
     quantity.min = String(value);
     updateQuantity();
-    pending += 1;
+    const item = document.createElement('li');
+    const label = document.createElement('strong');
+    const entry = document.createElement('span');
+    label.textContent = `${value} m² no ciclo · ${money.format(value * unitPrice)}`;
+    item.append(label, entry);
+    history.prepend(item);
+    emptyHistory.hidden = true;
+    pending.push(entry);
     updateSync();
   });
   function setConnection(connected) {
@@ -109,7 +148,10 @@
   document.getElementById('reset-demo').addEventListener('click', () => {
     clearTimeout(sending);
     sending = null;
-    pending = 0;
+    pending.length = 0;
+    history.replaceChildren();
+    emptyHistory.hidden = false;
+    selectTab(tabs[0]);
     setConnection(true);
     quantity.min = initialMinimum;
     quantity.value = quantity.defaultValue;

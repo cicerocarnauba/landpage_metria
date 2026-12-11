@@ -2,7 +2,7 @@
   <div class="wrap">
     <div class="demo-head">
       <h2 class="h2" id="t-demo">Faça uma medição no canteiro.</h2>
-      <p class="sub">Ajuste a quantidade para ver a prévia. Ao registrar, a medição aparece no celular da obra. Você também pode simular uma queda de sinal.</p>
+      <p class="sub">Registre uma medição e acompanhe o avanço e o envio na aba Registro geral. Você também pode simular uma queda de sinal.</p>
       <button type="button" class="btn btn-primary" id="start-demo" aria-controls="demo-session" hidden>Começar demonstração</button>
       <noscript>Ative o JavaScript para iniciar a demonstração interativa.</noscript>
     </div>
@@ -10,8 +10,11 @@
       <div class="demo-out">
         <div class="phone" id="demo-phone" role="region" aria-label="Celular da obra, medições registradas" tabindex="-1">
           <div class="screen">
-            <div class="scr-body">
-              <h3 class="measurement-title">Medição</h3>
+            <div class="demo-tabs" role="tablist" aria-label="Telas da demonstração">
+              <button type="button" role="tab" id="tab-medicao" aria-controls="painel-medicao" aria-selected="true">Medição</button>
+              <button type="button" role="tab" id="tab-registro" aria-controls="painel-registro" aria-selected="false" tabindex="-1">Registro geral</button>
+            </div>
+            <div class="scr-body" id="painel-medicao" role="tabpanel" aria-labelledby="tab-medicao">
               <div class="banner" id="bn" role="status"><span class="dot" aria-hidden="true"></span><span id="sync-text">Com sinal. Pronto para registrar.</span></div>
               <p class="measurement-instruction">Registre a medida executada do serviço no ciclo atual.</p>
               <div class="measurement-service">
@@ -35,6 +38,28 @@
                 <p class="hint" id="hint">Informe de 0 a 120 m², em metros quadrados inteiros.</p>
               </div>
               <button class="btn" id="reg" type="button">Registrar</button>
+            </div>
+            <div class="scr-body" id="painel-registro" role="tabpanel" aria-labelledby="tab-registro" tabindex="0" hidden>
+              <div>
+                <h3 class="measurement-title">Acompanhamento da obra</h3>
+                <p class="svc-meta">Reforma da Escola Municipal São José · Ciclo 2</p>
+              </div>
+              <div class="measurement-service">
+                <p>Avanço da alvenaria · ALV-01</p>
+                <div class="demo-progress">
+                  <progress id="registro-progresso" max="200" value="80" aria-label="Avanço da alvenaria"></progress>
+                  <strong id="registro-percentual">40%</strong>
+                </div>
+              </div>
+              <dl class="measurement-metrics">
+                <div><dt>Acumulado</dt><dd id="registro-acumulado">80 m²</dd></div>
+                <div><dt>Saldo</dt><dd id="registro-saldo">120 m²</dd></div>
+              </dl>
+              <div class="registration-history">
+                <h4>Histórico da demonstração</h4>
+                <p class="svc-meta" id="registro-vazio">Nenhuma medição registrada nesta demonstração.</p>
+                <ol id="registro-historico" aria-label="Medições mais recentes primeiro"></ol>
+              </div>
             </div>
           </div>
         </div>
