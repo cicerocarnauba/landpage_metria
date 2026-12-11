@@ -66,9 +66,9 @@ section { padding-block: 88px; }
 
 @media (min-width: 561px) { .compare .row:not(:first-child) .head { display: none; } }
 @media (max-width: 560px) {
-  .compare .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .compare .before, .compare .after { display: grid; grid-template-columns: minmax(4.5rem, 25%) minmax(0, 1fr); gap: 12px; }
-  .compare .head { margin: 0; }
+  .compare .row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .compare .before { padding-inline: 14px; }
+  .compare .after { padding: 12px 14px; border-radius: 10px; background: var(--mist); }
 }
 
 /* Recursos */
