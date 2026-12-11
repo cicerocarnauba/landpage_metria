@@ -39,26 +39,30 @@
               </div>
               <button class="btn" id="reg" type="button">Registrar</button>
             </div>
-            <div class="scr-body" id="painel-registro" role="tabpanel" aria-labelledby="tab-registro" tabindex="0" hidden>
-              <div>
-                <h3 class="measurement-title">Acompanhamento da obra</h3>
-                <p class="svc-meta">Reforma da Escola Municipal São José · Ciclo 2</p>
-              </div>
-              <div class="measurement-service">
-                <p>Avanço da alvenaria · ALV-01</p>
-                <div class="demo-progress">
-                  <progress id="registro-progresso" max="200" value="80" aria-label="Avanço da alvenaria"></progress>
-                  <strong id="registro-percentual">40%</strong>
+            <div id="painel-registro" role="tabpanel" aria-labelledby="tab-registro" tabindex="0" hidden>
+              <header class="obra-cover">
+                <h3>Reforma da Escola Municipal São José</h3>
+                <p>Progresso geral</p>
+                <strong id="registro-percentual">40%</strong>
+                <progress id="registro-progresso" max="200" value="80" aria-label="Progresso geral da obra"></progress>
+                <div class="obra-cover-meta"><span>Ciclo 02 - Aberto</span><span><span id="registro-valor">R$ 5.480,00</span> / R$ 13.700,00</span></div>
+              </header>
+              <div class="scr-body">
+                <details class="obra-etapa" open>
+                  <summary>
+                    <span class="obra-etapa-ring" aria-hidden="true"><span id="registro-etapa-percentual">40%</span></span>
+                    <span><strong>Alvenaria</strong><small>1 serviço</small></span>
+                  </summary>
+                  <button class="obra-servico" id="registro-editar" type="button">
+                    <strong>Alvenaria de vedação em blocos cerâmicos</strong>
+                    <span><span id="registro-acumulado">80 m²</span> acumulados · Saldo <span id="registro-saldo">120 m²</span></span>
+                  </button>
+                </details>
+                <div class="registration-history">
+                  <h4>Histórico da demonstração</h4>
+                  <p class="svc-meta" id="registro-vazio">Nenhuma medição registrada nesta demonstração.</p>
+                  <ol id="registro-historico" aria-label="Medições mais recentes primeiro"></ol>
                 </div>
-              </div>
-              <dl class="measurement-metrics">
-                <div><dt>Acumulado</dt><dd id="registro-acumulado">80 m²</dd></div>
-                <div><dt>Saldo</dt><dd id="registro-saldo">120 m²</dd></div>
-              </dl>
-              <div class="registration-history">
-                <h4>Histórico da demonstração</h4>
-                <p class="svc-meta" id="registro-vazio">Nenhuma medição registrada nesta demonstração.</p>
-                <ol id="registro-historico" aria-label="Medições mais recentes primeiro"></ol>
               </div>
             </div>
           </div>

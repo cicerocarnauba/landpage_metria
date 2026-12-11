@@ -29,8 +29,28 @@
 .demo-tabs button { min-height: 48px; padding: 6px; border: 0; border-bottom: 2px solid var(--line); background: transparent; color: var(--muted); font: 600 0.8125rem/1.3 var(--font); cursor: pointer; }
 .demo-tabs button[aria-selected="true"] { border-color: var(--petrol); color: var(--petrol); background: var(--mist); border-radius: 10px 10px 0 0; }
 .demo-tabs button:focus-visible { outline-offset: -3px; }
-.demo-progress { display: flex; align-items: center; gap: 10px; margin-top: 8px; color: var(--petrol); }
-.demo-progress progress { flex: 1; min-width: 0; height: 12px; accent-color: var(--petrol); }
+.obra-cover {
+  display: grid; gap: 6px; padding: 24px 16px 16px; color: var(--white);
+  background: linear-gradient(180deg, #172c45d9 0%, #172c45c9 65%, var(--paper) 91%), url("../img/capa-obra.webp") center / cover;
+}
+.obra-cover h3 { margin-bottom: 14px; font-size: 1.1rem; line-height: 1.25; text-wrap: initial; }
+.obra-cover p { font-size: 0.8125rem; font-weight: 600; }
+.obra-cover > strong { font-size: 2.5rem; line-height: 1; }
+.obra-cover progress { appearance: none; width: 100%; height: 8px; border: 0; border-radius: 8px; background: var(--line); overflow: hidden; }
+.obra-cover progress::-webkit-progress-bar { background: var(--line); }
+.obra-cover progress::-webkit-progress-value { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--petrol)); }
+.obra-cover progress::-moz-progress-bar { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--petrol)); }
+.obra-cover-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; margin: 14px -16px 0; padding: 6px 16px 0; background: var(--paper); color: var(--petrol); font-size: 0.75rem; font-weight: 700; }
+.obra-etapa { background: var(--concrete); border-radius: 16px; }
+.obra-etapa summary { display: flex; align-items: center; gap: 12px; padding: 12px; list-style: none; cursor: pointer; }
+.obra-etapa summary::-webkit-details-marker { display: none; }
+.obra-etapa summary::after { content: ""; width: 8px; height: 8px; margin-left: auto; border: solid var(--petrol); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.obra-etapa[open] summary::after { transform: rotate(225deg); }
+.obra-etapa summary small { display: block; color: var(--muted); }
+.obra-etapa-ring { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 50%; background: conic-gradient(var(--petrol) var(--stage-progress, 40%), var(--line) 0); }
+.obra-etapa-ring span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--paper); font-size: 0.75rem; font-weight: 700; }
+.obra-servico { display: grid; gap: 4px; width: 100%; min-height: 48px; padding: 12px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 16px 16px; color: var(--navy); background: var(--paper-up); text-align: start; font: inherit; cursor: pointer; }
+.obra-servico span { color: var(--muted); font-size: 0.75rem; }
 .registration-history h4 { margin: 0; font-size: 0.95rem; }
 .registration-history ol { margin: 8px 0 0; padding: 0; list-style: none; }
 .registration-history li { display: grid; gap: 3px; padding: 10px 0; border-block-start: 1px solid var(--line); font-size: 0.8125rem; }

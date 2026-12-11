@@ -32,6 +32,10 @@
     });
   });
   document.querySelector('.view-record').addEventListener('click', () => selectTab(tabs[0]));
+  document.getElementById('registro-editar').addEventListener('click', () => {
+    selectTab(tabs[0]);
+    tabs[0].focus();
+  });
   start.hidden = false;
   function beginDemo() {
     session.hidden = false;
@@ -61,7 +65,12 @@
     document.getElementById('registro-acumulado').textContent = total + ' m²';
     document.getElementById('registro-saldo').textContent = (budget - total) + ' m²';
     document.getElementById('registro-progresso').value = total;
-    document.getElementById('registro-percentual').textContent = Math.round(total / budget * 100) + '%';
+    const percent = Math.round(total / budget * 100) + '%';
+    document.getElementById('registro-percentual').textContent = percent;
+    const stage = document.getElementById('registro-etapa-percentual');
+    stage.textContent = percent;
+    stage.parentElement.style.setProperty('--stage-progress', percent);
+    document.getElementById('registro-valor').textContent = money.format(total * unitPrice);
   }
   function updateQuantity() {
     const valid = quantity.validity.valid;
